@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f9">
+    <title>Papertrail — Chat with your documents</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Papertrail home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6.5 3.75h7.25l4 4v12.5H6.5a1 1 0 0 1-1-1V4.75a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M13.5 3.9v4h4M8.5 12h7M8.5 15.5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>papertrail<span class="brand-period">.</span></span>
+        </a>
+        <div class="privacy-note"><span class="privacy-dot"></span> Private by design</div>
+      </header>
+
+      <section class="workspace">
+        <aside class="sidebar">
+          <div class="sidebar-heading">
+            <span class="eyebrow">YOUR WORKSPACE</span>
+            <span class="sidebar-icon" aria-hidden="true">⌘</span>
+          </div>
+          <div class="document-card" id="document-card">
+            <div class="document-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M6.5 3.75h7.25l4 4v12.5H6.5a1 1 0 0 1-1-1V4.75a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M13.5 3.9v4h4M8.5 12h7M8.5 15h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="document-details">
+              <span class="document-name" id="document-name">No document yet</span>
+              <span class="document-meta" id="document-meta">Add one to get started</span>
+            </div>
+            <button class="icon-button remove-button hidden" id="remove-document" type="button" aria-label="Remove document" title="Remove document">×</button>
+          </div>
+          <label class="upload-button" for="file-input">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 13V4m0 0L6.5 7.5M10 4l3.5 3.5M4.5 12.5v3h11v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="upload-label">Add a document</span>
+          </label>
+          <input id="file-input" class="visually-hidden" type="file" accept=".pdf,.docx,.txt,.md">
+          <p class="file-hint">PDF, DOCX, TXT, or MD · up to 15 MB</p>
+
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-heading model-heading">
+            <span class="eyebrow">AI MODEL</span>
+            <span class="local-badge">LOCAL</span>
+          </div>
+          <div class="model-card">
+            <span class="model-orb" aria-hidden="true"><span></span></span>
+            <span class="model-copy">
+              <span class="model-name" id="model-name">llama3.2</span>
+              <span class="model-status" id="model-status"><span class="status-dot"></span> Checking connection</span>
+            </span>
+          </div>
+          <p class="model-footnote">Powered by Ollama on your machine</p>
+
+          <div class="sidebar-bottom">
+            <div class="privacy-card">
+              <span class="privacy-icon" aria-hidden="true">◈</span>
+              <p><strong>Your files stay yours.</strong><br>Documents are processed on this device and cleared when you close the app.</p>
+            </div>
+            <div class="sidebar-footer">A quieter way to find what matters.</div>
+          </div>
+        </aside>
+
+        <section class="chat-panel" aria-label="Document chat">
+          <div class="chat-header">
+            <div>
+              <span class="eyebrow">DOCUMENT ASSISTANT</span>
+              <h1>Ask your document<span class="heading-period">.</span></h1>
+            </div>
+            <button class="new-chat-button" id="new-chat" type="button" title="Clear the conversation">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 0 1-11.4 4.25M3.5 10a6.5 6.5 0 0 1 11.4-4.25M3.5 14.5V10h4.5M16.5 5.5V10H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>New chat</span>
+            </button>
+          </div>
+
+          <div class="conversation" id="conversation" aria-live="polite">
+            <div class="welcome" id="welcome">
+              <div class="welcome-art" aria-hidden="true">
+                <div class="art-glow"></div>
+                <div class="art-paper">
+                  <span class="paper-fold"></span>
+                  <span class="paper-line line-one"></span>
+                  <span class="paper-line line-two"></span>
+                  <span class="paper-line line-three"></span>
+                  <span class="paper-line line-four"></span>
+                  <span class="paper-highlight"></span>
+                </div>
+                <div class="art-spark spark-one">✳</div>
+                <div class="art-spark spark-two">✦</div>
+              </div>
+              <span class="eyebrow welcome-kicker">A LITTLE LESS SEARCHING</span>
+              <h2>Every document has<br>a <em>story to tell.</em></h2>
+              <p>Drop in a document and ask anything.<br>Get thoughtful answers, grounded in your words.</p>
+              <div class="suggestion-list">
+                <button class="suggestion" type="button" data-question="Give me a concise summary of this document."><span class="suggestion-icon">✳</span> Give me a summary</button>
+                <button class="suggestion" type="button" data-question="What are the most important points in this document?"><span class="suggestion-icon">↗</span> Find the key points</button>
+                <button class="suggestion" type="button" data-question="What should I know from this document?"><span class="suggestion-icon">⌕</span> Tell me what matters</button>
+              </div>
+            </div>
+            <div class="messages hidden" id="messages"></div>
+          </div>
+
+          <div class="composer-wrap">
+            <form class="composer" id="chat-form">
+              <textarea id="question-input" rows="1" placeholder="Upload a document to start asking…" aria-label="Ask a question" disabled></textarea>
+              <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m3.75 9.25 12.5-5.5-5.5 12.5-1.6-5.4-5.4-1.6ZM9.15 10.85l3.55-3.55" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </form>
+            <div class="composer-caption"><span>Answers are grounded in your document</span><span class="caption-separator">·</span><span>Enter to send</span></div>
+          </div>
+        </section>
+      </section>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>
